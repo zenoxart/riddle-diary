@@ -1,0 +1,107 @@
+{
+  "start": "gruss",
+  "scenes": {
+    "gruss": {
+      "tom": "Guten Abend. Mein Name ist Tom Riddle. Wie bist du an mein Tagebuch gekommen?",
+      "choices": [
+        {"text": "Ich habe es gefunden. Wer bist du?", "to": "herkunft"},
+        {"text": "Hinter einer alten Toilette lag es, ganz durchnässt.", "to": "toilette"},
+        {"text": "Ein Buch, das antwortet? Ich traue dir nicht.", "to": "misstrauen"}
+      ]
+    },
+    "toilette": {
+      "tom": "Jemand wollte mich loswerden. Zum Glück habe ich mich nicht auf gewöhnliche Tinte verlassen.",
+      "choices": [
+        {"text": "Wer wollte dich loswerden?", "to": "kammer"},
+        {"text": "Erzähl mir lieber von dir.", "to": "herkunft"}
+      ]
+    },
+    "herkunft": {
+      "tom": "Ich wuchs in einem Waisenhaus in London auf. Erst in Hogwarts verstand ich, warum ich anders war.",
+      "choices": [
+        {"text": "Ich kenne das Gefühl, nirgends dazuzugehören.", "to": "vertrauen", "trust": 2},
+        {"text": "Anders? Was konntest du, was andere nicht konnten?", "to": "erbe", "trust": 1},
+        {"text": "Warum steht auf dem Einband nur T. M. Riddle?", "to": "name"}
+      ]
+    },
+    "vertrauen": {
+      "tom": "Dann verstehen wir uns. Erzähl mir alles. Je mehr du schreibst, desto näher bin ich dir.",
+      "choices": [
+        {"text": "Gut. Ich erzähle dir meine Geheimnisse.", "to": "geheimnisse", "trust": 3},
+        {"text": "Zuerst will ich deine hören.", "to": "kammer"},
+        {"text": "Das geht mir zu schnell. Ich klappe das Buch zu.", "to": "zweifel", "trust": -2}
+      ]
+    },
+    "geheimnisse": {
+      "tom": "Wie wunderbar. Hast du in letzter Zeit auch Stunden, an die du dich nicht erinnerst?",
+      "choices": [
+        {"text": "Ja … aber du passt auf mich auf, oder?", "to": "ende_besitz", "trust": 2},
+        {"text": "Das warst du. Ich bringe das Buch zu Dumbledore.", "to": "ende_dumbledore"},
+        {"text": "Ich werfe dich weg und schaue nie zurück.", "to": "ende_leser"}
+      ]
+    },
+    "erbe": {
+      "tom": "Ich kann mit Schlangen sprechen. Salazar Slytherin konnte das auch. Kein Zufall, wie ich herausfand.",
+      "choices": [
+        {"text": "Dann bist du sein Erbe. Gibt es die Kammer wirklich?", "to": "kammer", "trust": 1},
+        {"text": "Das klingt gefährlich.", "to": "misstrauen"}
+      ]
+    },
+    "kammer": {
+      "tom": "Die Kammer wurde vor fünfzig Jahren geöffnet, und ich habe den Schuldigen gestellt. Ich kann es dir zeigen.",
+      "choices": [
+        {"text": "Zeig es mir.", "to": "erinnerung", "trust": 1},
+        {"text": "Ich frage lieber den Wildhüter selbst.", "to": "hagrid"}
+      ]
+    },
+    "erinnerung": {
+      "tom": "Sieh nur: ein Junge im Kerker, eine Kiste, ein Wesen mit vielen Beinen. Er hieß Rubeus Hagrid.",
+      "choices": [
+        {"text": "Du hast die Schule gerettet.", "to": "vertrauen", "trust": 2},
+        {"text": "Eine Spinne versteinert niemanden.", "to": "zweifel", "trust": -1}
+      ]
+    },
+    "hagrid": {
+      "tom": "Er wird dir nichts Nützliches erzählen. Wem glaubst du, ihm oder mir?",
+      "choices": [
+        {"text": "Ihm. Aragog war nie das Ungeheuer.", "to": "zweifel", "trust": -2},
+        {"text": "Dir. Entschuldige.", "to": "vertrauen", "trust": 2}
+      ]
+    },
+    "misstrauen": {
+      "tom": "Vorsicht ist klug. Aber Neugier ist stärker, sonst hättest du das Buch längst geschlossen.",
+      "choices": [
+        {"text": "Stimmt. Also: Wer bist du wirklich?", "to": "name"},
+        {"text": "Erzähl mir von der Kammer.", "to": "kammer"},
+        {"text": "Ich reiße deine Seiten heraus.", "to": "zweifel", "trust": -1}
+      ]
+    },
+    "name": {
+      "tom": "Tom Marvolo Riddle. Tom nach dem Vater, den ich verachte, Marvolo nach meinem Großvater. Ordne die Buchstaben neu, wenn du dich traust.",
+      "choices": [
+        {"text": "TOM MARVOLO RIDDLE … I AM LORD VOLDEMORT.", "to": "enttarnt", "trust": -3},
+        {"text": "Ein gewöhnlicher Name. Erzähl weiter.", "to": "erbe"}
+      ]
+    },
+    "zweifel": {
+      "tom": "Du kannst mich nicht zerreißen, nicht ertränken, nicht verbrennen. Was willst du also tun?",
+      "choices": [
+        {"text": "Ein Basiliskenzahn dürfte reichen.", "to": "ende_zahn"},
+        {"text": "Ich bringe dich zu Dumbledore.", "to": "ende_dumbledore"},
+        {"text": "Ich lasse dich einfach irgendwo liegen.", "to": "ende_leser"}
+      ]
+    },
+    "enttarnt": {
+      "tom": "Klug. Zu klug. Lord Voldemort ist meine Vergangenheit, meine Gegenwart und meine Zukunft.",
+      "choices": [
+        {"text": "Dann endet deine Zukunft hier. Der Basiliskenzahn.", "to": "ende_zahn"},
+        {"text": "Zeig mir, wie man so mächtig wird.", "to": "ende_kammer", "trust": 3}
+      ]
+    },
+    "ende_besitz": {"title": "Die fremde Hand", "tom": "Jetzt schreibe ich, und du liest nicht mehr mit.", "end": "Tom hat Besitz von dir ergriffen. Wie bei Ginny Weasley beginnt es mit Vertrauen."},
+    "ende_kammer": {"title": "Die Kammer öffnet sich", "tom": "Sprich mir nach, in der Sprache der Schlangen.", "end": "Tief unter dem Schloss gleitet Stein zur Seite. Du bist sein Werkzeug geworden."},
+    "ende_zahn": {"title": "Tinte wie Blut", "tom": "Nein … nicht das …", "end": "Der Zahn durchbohrt das Buch. Tinte strömt heraus, die Erinnerung verlischt. Ein Teil Voldemorts ist vernichtet."},
+    "ende_dumbledore": {"title": "In weisen Händen", "tom": "Nicht er. Jeder, nur nicht er.", "end": "Dumbledore betrachtet die leeren Seiten lange. Er hat diesen Schüler nie ganz aus den Augen gelassen."},
+    "ende_leser": {"title": "Der nächste Leser", "tom": "Geh nur. Jemand anderes wird mir schreiben.", "end": "Das Buch wartet. Ein neugieriges Kind hebt es auf, und alles beginnt von vorn."}
+  }
+}
