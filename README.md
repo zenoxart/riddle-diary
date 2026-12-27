@@ -33,6 +33,10 @@ Optional und nicht nötig zum Spielen:
 - Piper-Stimme: virtuelle Umgebung mit `piper-tts` in `~/.config/riddle-diary/piper`, Modell `de_DE-thorsten-medium` in `~/.config/riddle-diary/voice` (braucht außerdem `ffmpeg`).
 - Spracherkennung: Paket `vosk` in `~/.config/riddle-diary/vendor`, Modell `vosk-model-small-de-0.15` als `~/.config/riddle-diary/vosk-de`.
 
+## Schutz vor Prompt-Injection
+
+Die lokale Version säubert jede Eingabe und hält typische Umschreibversuche zurück, bevor sie die KI erreichen. Kein Filter erkennt alles. Wichtiger ist, dass die KI dabei keine Werkzeuge, Dateien oder Verbindungen hat. Die Version auf GitHub Pages nutzt keine KI.
+
 ## Hinweis
 
 Inoffizielles, nicht kommerzielles Fanprojekt. Es steht in keiner Verbindung zu J. K. Rowling, Warner Bros. oder anderen Rechteinhabern von Harry Potter. Das Hintergrundbild wurde mit KI erzeugt.
