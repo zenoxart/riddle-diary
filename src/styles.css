@@ -1,0 +1,209 @@
+:root{--gold:#d8b25a;--ink:#20140b;--paper:#e9d8ac}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:96px 16px 32px;overflow-x:hidden;color:var(--paper);font:1.1rem/1.5 "IM Fell English",Georgia,serif;background:radial-gradient(ellipse at 50% 0,#1d2547 0,#0b0d1c 45%,#050409 100%)}
+/* Sternenhimmel der verzauberten Decke */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1px 1px at 20px 30px,#fff,#0000),radial-gradient(1px 1px at 130px 90px,#cdd8ff,#0000),radial-gradient(1.5px 1.5px at 70px 160px,#ffe9b0,#0000),radial-gradient(1px 1px at 190px 190px,#fff,#0000);background-size:230px 230px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.3}}
+.candle{position:fixed;width:9px;height:54px;border-radius:3px;background:linear-gradient(90deg,#b9a988,#f6ecd2,#a89773);pointer-events:none;animation:float 6s ease-in-out infinite alternate}
+.candle::before{content:"";position:absolute;left:-1px;top:-20px;width:11px;height:19px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 50% 70%,#fff8d0,#ffb52e 55%,#d9530000 75%);box-shadow:0 0 34px 14px #ffad2e55;animation:flicker .9s infinite alternate}
+@keyframes float{to{transform:translateY(22px)}}
+@keyframes flicker{to{transform:scale(.86,1.1);opacity:.85}}
+header{text-align:center;margin-bottom:22px}
+h1{margin:0;font:700 clamp(1.7rem,6vw,3rem)/1.2 "Cinzel Decorative",serif;color:var(--gold);text-shadow:0 0 22px #d8b25a66,0 2px 0 #000}
+header p{margin:6px 0 0;font-style:italic;opacity:.85}
+main{position:relative;width:min(620px,100%)}
+/* Ledereinband mit Messingecken */
+.book{position:relative;padding:18px;border-radius:8px 18px 18px 8px;background:linear-gradient(115deg,#2a1a12,#140c08 40%,#25160f);box-shadow:0 30px 70px #000d,inset 0 0 0 1px #6a4a2a,inset 12px 0 18px -10px #000}
+.book::before,.book::after{content:"";position:absolute;right:0;width:44px;height:44px;background:linear-gradient(135deg,#8a6a2a,#f0d589 50%,#7a5a1e)}
+.book::before{top:0;clip-path:polygon(0 0,100% 0,100% 100%);border-top-right-radius:18px}
+.book::after{bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%);border-bottom-right-radius:18px}
+.page{min-height:420px;padding:30px clamp(18px,5vw,40px);color:var(--ink);border-radius:3px 10px 10px 3px;background:radial-gradient(ellipse at 50% 40%,#f3e6c0,#e6d2a0 65%,#b99a62);box-shadow:inset 18px 0 30px -18px #4a2f12,inset 0 0 50px #7a551f66;animation:unfold .8s ease}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateY(-35deg);transform-origin:left}}
+h2{margin:0 0 18px;text-align:center;font:italic 1.5rem "IM Fell English",serif}
+.seal{display:flex;gap:14px;align-items:center;width:100%;margin:12px 0;padding:13px 16px;font:inherit;font-size:1.15rem;text-align:left;cursor:pointer;color:#f7ecd0;border:1px solid var(--gold);border-radius:40px;background:#17110d;transition:.2s}
+.seal:hover,.seal:focus-visible{box-shadow:0 0 20px #d8b25acc;transform:translateY(-2px)}
+.seal b{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-weight:normal;background:radial-gradient(circle at 35% 30%,#b8413a,#5c100d);box-shadow:inset 0 0 6px #000a}
+.seal small{display:block;font-size:.82rem;opacity:.75}
+.link{display:block;margin:12px auto 0;padding:0;font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
+#msg,#chatmsg{min-height:1.4em;margin:8px 0;text-align:center;color:#7a140c}
+.small{font-size:.85rem;opacity:.8;text-align:center}
+a{color:#5a2a08}
+#pages{height:230px;overflow-y:auto;padding-right:6px;display:flex;flex-direction:column;justify-content:safe center}
+.ink{margin:0 0 14px;font:500 1.35rem/1.5 "Dancing Script",cursive;text-align:center;overflow-wrap:anywhere;transition:opacity 1.6s,filter 1.6s,transform 1.6s}
+.tom{color:#3b0d0a;font-style:italic}
+.you{color:#14233f}
+/* Jeder Buchstabe blutet einzeln aus dem Papier */
+.ink i{font-style:inherit;opacity:0;animation:bleed .9s ease forwards}
+@keyframes bleed{0%{opacity:0;filter:blur(6px);text-shadow:0 0 12px currentColor}60%{opacity:.8;filter:blur(1px)}100%{opacity:1;filter:none;text-shadow:0 0 1px currentColor}}
+.ink.sink{opacity:0;filter:blur(7px);transform:scale(.94)}
+  form{display:flex;gap:8px;margin-top:12px}
+input{flex:1;min-width:0;padding:8px 4px;font:1.3rem "Dancing Script",cursive;color:#14233f;background:none;border:0;border-bottom:2px solid #6a4a22;outline:none}
+input:focus{border-color:#3b0d0a}
+#mic[aria-pressed=true]{background:#b3261e;box-shadow:0 0 16px #d8453aaa}
+form button{font:inherit;padding:6px 18px;cursor:pointer;color:#f7ecd0;background:#3b0d0a;border:0;border-radius:20px}
+button:disabled{opacity:.5;cursor:wait}
+footer{margin-top:18px;text-align:center;font-size:.8rem;opacity:.6}
+@media(max-width:700px){.candle{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.ink i{opacity:1}}
+
+/* ---------- Mitternacht: dunkler, mystischer ---------- */
+:root{--gold:#b8954e;--paper:#b9ab8a}
+body{background:#030306 url(./assets/bg.jpg) center/cover fixed no-repeat;min-height:100dvh;padding:clamp(16px,6vh,80px) clamp(8px,3vw,24px) 24px}
+body::before{opacity:.35;z-index:0}
+/* ziehender Nebel und dunkler Rand */
+body::after{content:"";position:fixed;inset:-20%;pointer-events:none;background:radial-gradient(40% 30% at 25% 70%,#3f8f8022,#0000 70%),radial-gradient(45% 35% at 75% 30%,#4a5aa01c,#0000 70%),radial-gradient(ellipse at center,#0000 25%,#000000d9 75%);animation:mist 18s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translate(5%,-3%) scale(1.08)}}
+main,header,footer{position:relative;z-index:1}
+.candle{opacity:.55;z-index:1}
+h1{text-shadow:0 0 18px #b8954e55,0 0 60px #3f8f8066,0 3px 6px #000}
+.book{background:linear-gradient(115deg,#140d09,#070504 40%,#120b08);box-shadow:0 30px 80px #000,0 0 60px #2f7a6a2e,inset 0 0 0 1px #4a3520}
+.book::before,.book::after{filter:brightness(.6)}
+.page{color:#c9bb98;background:radial-gradient(ellipse at 50% 40%,#2a2219ee,#1a140ef5 65%,#0b0806);box-shadow:inset 18px 0 30px -18px #000,inset 0 0 70px #000c;min-height:min(440px,70dvh)}
+h2{color:#d3c29a}
+.seal{background:#0c0908;border-color:#6d5630;color:#d9cbaa}
+.seal:hover,.seal:focus-visible{box-shadow:0 0 22px #4fb39a77;border-color:#7fc7ad}
+a{color:#9fd8c2}
+#msg,#chatmsg{color:#d98b7a}
+.you{color:#d8c391}
+.tom{color:#8fd8b8}
+input{color:#e3d3a6;border-bottom-color:#6d5630}
+input::placeholder{color:#8b7d5f}
+input:focus{border-color:#7fc7ad}
+form button{background:#3a0f0c;border:1px solid #6d3a2a}
+footer{text-shadow:0 1px 3px #000;opacity:.7}
+#choices{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#choices button{min-height:44px;padding:8px 16px;font:inherit;font-size:1rem;color:#d9cbaa;background:#0c090899;border:1px solid #6d5630;border-radius:22px;cursor:pointer}
+#choices button:hover,#choices button:focus-visible{border-color:#7fc7ad;box-shadow:0 0 14px #4fb39a66}
+/* Symbolknöpfe: gut sichtbar */
+#mic,form #quill{flex:none;display:grid;place-items:center;width:50px;height:50px;padding:0;border-radius:50%;color:#ffe3a1;background:#4a1612;border:2px solid #d8b25a;box-shadow:0 0 12px #d8b25a55}
+#mic svg,#quill svg{width:28px;height:28px}
+#mic:hover,#mic:focus-visible,#quill:hover,#quill:focus-visible{color:#fff6d8;box-shadow:0 0 20px #ffd773aa}
+#mic[aria-pressed=true]{color:#fff;background:#b3261e;border-color:#fff}
+/* ---------- Aufgeschlagenes Buch mit zwei Seiten ---------- */
+.page{display:grid;grid-template-columns:1fr;padding:0;background:none;box-shadow:none}
+.leaf{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:24px clamp(14px,3vw,36px);background:radial-gradient(ellipse at 50% 40%,#2a2219,#1a140e 68%,#0d0a07);box-shadow:inset 0 0 50px #000a}
+.leaf+.leaf{border-top:2px solid #000;box-shadow:inset 0 16px 26px -16px #000,inset 0 0 50px #000a}
+.title{text-align:center}
+.emblem{margin:0;font-size:2rem;color:var(--gold)}
+.cover{margin:8px 0 14px;font:700 clamp(1.3rem,3.2vw,2rem)/1.5 "Cinzel Decorative",serif;color:#d3c29a}
+@media(min-width:760px){
+  main{width:min(1040px,100%)}
+  .page{grid-template-columns:1fr 1fr;min-height:min(520px,70dvh)}
+  .leaf{border-radius:4px 2px 2px 4px}
+  /* Falz in der Buchmitte, Seitenkanten außen */
+  .leaf:first-child{box-shadow:inset -34px 0 34px -22px #000,inset 6px 0 0 -3px #6d5a3a55,inset 0 0 50px #000a}
+  .leaf+.leaf{border-top:0;border-left:1px solid #000;border-radius:2px 4px 4px 2px;box-shadow:inset 34px 0 34px -22px #000,inset -6px 0 0 -3px #6d5a3a55,inset 0 0 50px #000a}
+  #pages{height:clamp(160px,46dvh,420px)}
+}
+@media(max-width:759px){.title{display:none}.leaf+.leaf{border-top:0}#diary .leaf+.leaf{border-top:2px solid #000}}
+
+/* ---------- Buchseiten: altes, gedämpftes Papier mit Satzspiegel ---------- */
+.leaf,.leaf+.leaf,.leaf:first-child{--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .16 0 0 0 0 .06 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");position:relative;color:#22150a;background:var(--noise),radial-gradient(ellipse at 50% 45%,#b6a278,#a28c63 62%,#7d6843);padding:52px clamp(18px,3.4vw,46px) 46px}
+/* Kopfzeile und Seitenzahl wie in einem gedruckten Buch */
+.leaf::before,.leaf::after{position:absolute;left:clamp(18px,3.4vw,46px);right:clamp(18px,3.4vw,46px);text-align:center;font:.8rem "IM Fell English",serif;letter-spacing:.22em;text-transform:uppercase;color:#4a3416}
+.leaf::before{content:"Das Tagebuch";top:16px;padding-bottom:6px;border-bottom:1px solid #4a341677}
+.leaf+.leaf::before{content:"T. M. Riddle"}
+.leaf::after{content:"— 12 —";bottom:14px}
+.leaf+.leaf::after{content:"— 13 —"}
+.leaf .small,.leaf .link,.leaf h2{color:#2c1c0b}
+.leaf .small{opacity:.9}
+.leaf a{color:#173f33}
+.cover,.emblem{color:#3a2408;text-shadow:0 1px 0 #d8c59a55}
+h2{font-style:italic;border-bottom:1px double #4a341666;padding-bottom:10px}
+/* liniierte Schreibfläche */
+#pages{line-height:34px}
+.ink{line-height:34px;background:repeating-linear-gradient(#0000 0 33px,#4a34162e 33px 34px)}
+.you{color:#14203c}
+.tom{color:#0f3a2c}
+.ink.tom i:first-of-type{text-shadow:none}
+/* Entscheidungen als gedruckte Zeilen */
+#choices{gap:0}
+#choices button{display:flex;gap:10px;text-align:left;background:none;border:0;border-bottom:1px solid #4a341655;border-radius:0;color:#22150a;font-size:1.08rem;padding:10px 4px;box-shadow:none}
+#choices button::before{content:"❧";color:#6b1d12}
+#choices button:hover,#choices button:focus-visible{background:#4a34161f;border-color:#6b1d12;box-shadow:none}
+.leaf input{color:#14203c;border-bottom-color:#4a3416}
+.leaf input::placeholder{color:#4f3b1c}
+.leaf #msg,.leaf #chatmsg{color:#5c0f08;font-weight:bold}
+.leaf .seal{color:#f0e2bd;background:#1c120a}
+@media(max-width:759px){.leaf,.leaf+.leaf,.leaf:first-child{padding:44px 14px 38px}}
+@media(max-height:560px){.leaf,.leaf+.leaf,.leaf:first-child{padding-block:36px 30px}}
+
+/* ---------- Kino: Kamerafahrt, Licht, Funken ---------- */
+body{background:#020204}
+.scenery{position:fixed;inset:0;z-index:0;pointer-events:none;background:url(./assets/bg.jpg) center/cover;filter:saturate(1.15) contrast(1.12) brightness(.85);animation:dolly 28s ease-in-out infinite alternate}
+@keyframes dolly{from{transform:scale(1.04)}to{transform:scale(1.18) translate(-1.5%,1.5%)}}
+/* warmes Kerzenlicht hinter dem Buch */
+.glow{position:fixed;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse 45% 40% at 50% 58%,#d8892e3d,#0000 70%);animation:breathe 3.7s ease-in-out infinite alternate}
+@keyframes breathe{40%{opacity:.7}70%{opacity:1}to{opacity:.6}}
+.ember{position:fixed;bottom:-12px;z-index:2;width:4px;height:4px;border-radius:50%;pointer-events:none;background:#ffd68a;box-shadow:0 0 8px 3px #ffa93a88;animation:rise linear infinite}
+@keyframes rise{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:.9}100%{transform:translate(var(--drift),-105vh) scale(.2);opacity:0}}
+h1{background:linear-gradient(100deg,#8a6a2a 20%,#ffe9a8 40%,#b8954e 55%,#fff3c4 70%,#8a6a2a 90%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 6px #000) drop-shadow(0 0 22px #d8a0404d);animation:shine 7s linear infinite}
+@keyframes shine{from{background-position:125% 0}to{background-position:-125% 0}}
+.book{perspective:2400px;animation:arrive 1.8s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 50px 90px #000,0 0 90px #d8892e2e,0 0 160px #2f7a6a30,inset 0 0 0 1px #6a4a2a}
+@keyframes arrive{from{opacity:0;transform:perspective(1400px) rotateX(32deg) translateY(90px) scale(.82)}}
+.page{animation:none}
+/* ---------- Umblättern: ein Blatt aus vielen Streifen, die sich gegeneinander biegen ---------- */
+.flip{position:absolute;z-index:6;pointer-events:none;transform-style:preserve-3d}
+.strip{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.strip>i{position:absolute;top:0;bottom:0;left:0;right:-1px;backface-visibility:hidden;
+  background:repeating-linear-gradient(#0000 0 25px,#4a341638 25px 27px) 0 60px/100% calc(100% - 120px) no-repeat,linear-gradient(90deg,#8d7750,#b6a278 14%,#ab956b 75%,#c2ad84);
+  background-size:100% calc(100% - 120px),var(--w) 100%;background-position:0 60px,var(--x) 0}
+.strip>i+i{transform:rotateY(180deg);left:-1px;right:0;background-position:0 60px,var(--bx) 0}
+.cast{position:absolute;inset:0;background:linear-gradient(90deg,#000c,#0000 75%);transform:translateZ(-1px)}
+@media(prefers-reduced-motion:reduce){.flip,.ember{display:none}.scenery,.glow,.book,h1{animation:none}}
+
+/* ---------- Ein Rasterpapier für feste Seiten und das umblätternde Blatt ---------- */
+.book{--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .16 0 0 0 0 .06 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");--grid:linear-gradient(#4a341666 1.5px,#0000 1.5px),linear-gradient(90deg,#4a341666 1.5px,#0000 1.5px);--sheet:radial-gradient(ellipse at 50% 45%,#b6a278,#a28c63 62%,#7d6843)}
+.leaf,.leaf+.leaf,.leaf:first-child{background:var(--noise),var(--grid),var(--sheet);background-size:220px 220px,24px 24px,24px 24px,100% 100%}
+.ink,#pages{background:none}
+.strip>i,.strip>i+i{left:0;right:-1px;background:var(--noise),var(--grid),linear-gradient(90deg,#0009,#0000 9%),var(--sheet);background-size:220px 220px,24px 24px,24px 24px,var(--W) var(--H),var(--W) var(--H);background-position:var(--x) var(--y)}
+.strip>i+i{left:-1px;right:0;background-image:var(--noise),var(--grid),linear-gradient(270deg,#0009,#0000 9%),var(--sheet)}
+.flip.up .strip{left:0;width:100%;transform-origin:center top}
+.flip.up .strip>i{left:0;right:0;top:0;bottom:-1px;background-image:var(--noise),var(--grid),linear-gradient(180deg,#0009,#0000 9%),var(--sheet)}
+.flip.up .strip>i+i{top:-1px;bottom:0;transform:rotateX(180deg);background-image:var(--noise),var(--grid),linear-gradient(0deg,#0009,#0000 9%),var(--sheet)}
+.flip.up .cast{background:linear-gradient(180deg,#000c,#0000 75%)}
+
+/* ---------- Alles von Hand geschrieben ---------- */
+:root{--hand:"Caveat",cursive;--tom-font:"Zeyada",cursive}
+body,.leaf::before,.leaf::after,.leaf h2,.leaf input,.choice,footer{font-family:var(--hand)}
+body{font-size:1.3rem}
+h1,.cover{font-family:"Tangerine",cursive;letter-spacing:.02em}
+h1{font-size:clamp(2.8rem,9vw,4.8rem);line-height:1.1;padding-inline:8px}
+.cover{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.15}
+.leaf h2{font-style:normal;font-size:clamp(1.5rem,4.5vw,2rem)}
+.leaf::before,.leaf::after{font-size:1.1rem;text-transform:none;letter-spacing:.06em}
+.leaf .small{font-size:1.05rem}
+footer{font-size:1rem}
+#choices button{font-size:1.35rem;line-height:1.25}
+.leaf input{font-size:1.55rem}
+/* Toms Schrift: kratzig, unruhig, jeder Buchstabe sitzt ein wenig anders */
+.ink.tom{font-family:var(--tom-font);font-style:normal;font-size:clamp(1.7rem,5.6vw,2.3rem);letter-spacing:.01em}
+.ink.tom i{display:inline-block}
+/* ---------- Feder und Sprechen als Tintenzeichnungen auf dem Papier ---------- */
+.leaf form{align-items:flex-end;gap:10px;flex-wrap:nowrap}
+.leaf form input{flex:1 1 0;width:0}
+.leaf #mic,.leaf form #quill{width:auto;height:auto;min-width:58px;padding:4px 6px 0;display:flex;flex-direction:column;align-items:center;gap:0;background:none;border:2px solid #0000;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;box-shadow:none;color:#2a1708;font:1.05rem/1.1 var(--hand)}
+.leaf #mic svg,.leaf #quill svg{width:34px;height:34px;stroke-width:1.5;filter:drop-shadow(1px 1px 0 #2a170833)}
+.leaf #mic::after{content:"sprechen"}
+.leaf #quill::after{content:"senden"}
+.leaf #quill svg{transform:rotate(-8deg);transition:transform .2s}
+.leaf #mic:hover,.leaf #mic:focus-visible,.leaf form #quill:hover,.leaf form #quill:focus-visible{color:#6b1d12;border-color:#4a3416aa;background:#4a34161a;box-shadow:none}
+.leaf form #quill:hover svg{transform:rotate(-18deg) translate(2px,-3px)}
+.leaf #mic[aria-pressed=true]{color:#8a140c;border-color:#8a140c;background:radial-gradient(circle,#8a140c33,#0000 70%);animation:listen 1s ease-in-out infinite alternate}
+.leaf #mic[aria-pressed=true]::after{content:"höre zu …"}
+@keyframes listen{to{background-color:#8a140c26}}
+/* ---------- Bildschirmgrößen ---------- */
+html{-webkit-text-size-adjust:100%}
+h2{font-size:clamp(1.15rem,4.5vw,1.5rem)}
+#pages{height:clamp(110px,32dvh,340px)}
+.ink{font-size:clamp(1.1rem,4.2vw,1.45rem)}
+.seal span{min-width:0}
+form{flex-wrap:wrap}
+form input{flex:1 1 180px}
+form button{min-height:44px;min-width:44px}
+.link{min-height:32px}
+
+@media(max-width:900px){.candle{display:none}}
+@media(max-width:480px){body{background-attachment:scroll}.book{padding:9px}.leaf{padding:16px 12px}.book::before,.book::after{width:26px;height:26px}.seal{gap:10px;padding:10px 12px;font-size:1.02rem}.seal b{width:34px;height:34px}}
+@media(max-height:560px){body{padding-top:10px}header{margin-bottom:8px}header p,footer{display:none}h1{font-size:1.4rem}.page{min-height:0}.leaf{padding-block:10px}.cover{font-size:1.1rem}h2{margin-bottom:6px}.seal{margin:6px 0;padding-block:6px}#pages{height:28dvh}}
